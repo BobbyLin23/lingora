@@ -5,9 +5,11 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
+    "lint": "eslint .",
     "postinstall": "nuxt prepare",
     "preview": "nuxt preview",
     "start": "node .output/server/index.mjs",
+    "test": "vitest run --config ../../vitest.config.ts",
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {

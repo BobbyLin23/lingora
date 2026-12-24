@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   ssr: false,
   typescript: {
-    strict: true
+    strict: true,
   },
   app: {
     head: {
@@ -13,12 +13,13 @@ export default defineNuxtConfig({
       meta: [
         {
           name: 'description',
-          content: 'Lingora turns material you already read into English you can use without prompting.'
+          content:
+            'Lingora turns material you already read into English you can use without prompting.',
         },
         { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#0b1416' },
-        { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f9fdf6' }
+        { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f9fdf6' },
       ],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
-    }
-  }
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    },
+  },
 })

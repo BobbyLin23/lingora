@@ -43,8 +43,9 @@
   padding: 24px;
   background: var(--home-bg);
   color: var(--home-text);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
-    'FreeSans', 'Noto Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', Arial, sans-serif,
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'FreeSans',
+    'Noto Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', Arial, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 

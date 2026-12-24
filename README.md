@@ -21,9 +21,16 @@ Run from the repository root:
 | --- | --- |
 | `pnpm install --frozen-lockfile` | Install the locked workspace dependencies |
 | `pnpm dev` | Start the Nuxt development server at `http://localhost:3000` |
+| `pnpm format:check` | Check formatting with Prettier (`pnpm format` rewrites files) |
+| `pnpm lint` | Lint the workspace with ESLint |
 | `pnpm typecheck` | Run strict TypeScript checks across the workspace |
+| `pnpm test` | Run Vitest unit tests |
 | `pnpm build` | Build the production Nitro server into `apps/web/.output` |
+| `pnpm test:e2e` | Run Playwright browser tests against the built server |
+| `pnpm check` | Run format, lint, typecheck, unit test, build, and Playwright checks in order |
 | `pnpm start` | Start the built server with `node apps/web/.output/server/index.mjs` (uses `PORT`, default `3000`) |
+
+GitHub Actions runs the same format, lint, typecheck, Vitest, build, and Playwright smoke checks on pull requests and pushes to `main` without deploy secrets.
 
 ### Smoke test
 
@@ -34,7 +41,7 @@ curl -fsS http://localhost:3000/ >/dev/null
 curl -fsS http://localhost:3000/api/health
 ```
 
-The home route returns the client-rendered Nuxt shell, and `/api/health` returns `{"status":"ok"}` from Nitro.
+The home route returns the client-rendered Nuxt shell, and `/api/health` returns `{"status":"ok"}` from Nitro. The Playwright smoke test checks the same routes automatically; run `pnpm build` before `pnpm test:e2e` so the configured web server has a production build to start.
 
 ## Documentation
 
