@@ -14,10 +14,12 @@ The status column distinguishes approved documents and adopted decisions from pr
 | [Competitive analysis](docs/research/COMPETITIVE_ANALYSIS.md) | Research report; recommendations and proposed scoring rules are proposals | Adjacent products, UX patterns, MVP loop, baseline measure, decision rule |
 | [Learning methodology](docs/research/LEARNING_METHODOLOGY.md) | Research report; proposed engine rules and intervals are proposals, not research-derived | Evidence review, proposed scheduling rules, measurement, pilot tests |
 | [Research synthesis](docs/research/RESEARCH_SYNTHESIS.md) | Research and design synthesis; prototype hypothesis, not approved | Return-visit test, three prototype screens, measurement |
-| [Design system v1.0](docs/design/DESIGN.md) | v1.0, approved for Milestone 1 implementation; §9 open decisions remain open | Tokens, typography, components and states, responsive layout, accessibility |
+| [Design system v1.0](docs/design/DESIGN.md) | v1.0, approved for Milestone 1 implementation; §9 open decisions remain open | Tokens, typography, components and states, responsive layout, accessibility, architecture implementation note |
 | [Information architecture and flows](docs/design/INFORMATION_ARCHITECTURE.md) | Design proposal for review | Seven areas, review flow, workspace direction, next test |
-| [Learning engine and AI tutor specification](docs/engineering/LEARNING_ENGINE.md) | Design specification for review; decisions D1–D13 adopted 24 December 2026 | Ownership, learner profile, knowledge, memory, practice, assessment, privacy, pilot defaults, test cases |
-| [Technical architecture](docs/engineering/ARCHITECTURE.md) | Proposed for review — design only | Stack evaluation, system diagram, data model, AI contracts, auth, privacy, deployment, costs, proposed ADRs |
+| [Learning engine and AI tutor specification](docs/engineering/LEARNING_ENGINE.md) | Design specification for review; decisions D1–D13 adopted 24 December 2026; architecture-reconciled 24 December 2026 | Ownership, learner profile, knowledge, memory, practice, assessment, privacy, pilot defaults, test cases |
+| [Technical architecture](docs/engineering/ARCHITECTURE.md) | Milestone 1 architecture approved 24 December 2026 — design only; recommended engineering defaults marked; open items listed | Approved M1 stack, system diagram, data/backup architecture, AI contracts, auth, privacy, deployment, costs, open decisions |
+| [Architecture decision records](docs/adr/README.md) | 12 accepted ADRs, 24 December 2026; earlier numbering retired | Modular monolith, Turborepo/pnpm, Nuxt/Nitro, Reka UI/Tailwind, Mastra, OpenAI-compatible providers, Better Auth/OAuth, Neon/Drizzle, local-first storage, cloud backup, Cloudflare R2, Railway deployment |
+| [Technical architecture proposal archive](docs/engineering/ARCHITECTURE-2026-12-24-proposal.md) | Historical — superseded 24 December 2026; preserved for reference only | Original proposal, tables, citations, old ADR-001–ADR-012 wording |
 
 ## Current prototype and source artifacts
 

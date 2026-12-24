@@ -8,6 +8,8 @@
 **Notion record:** [Lingora Design System v1.0](https://app.notion.com/p/4401bd17ad888196bb9acf94f4c785dc) (child of Projects / Lingora)  
 **Reference audit:** [ampcode.com](https://ampcode.com) and its accessible stylesheets (`app.c95911d4677b112f.css`, `app-shell-routes.33b95d4d3d85c5b6.css`, `app-shell-lib.edd736d1427f800a.css`), fetched 24 December 2026
 
+**Architecture implementation note (24 December 2026):** Approved Milestone 1 implementation uses Nuxt 4/Vue 3/TypeScript with Reka UI and Tailwind CSS v4; the no-violet/purple/magenta guardrail below remains mandatory. Approved automatic encrypted versioned snapshots to private Cloudflare R2 plus manual JSON export/restore add backup controls alongside local storage and remote AI; full cloud sync remains later. The unprototyped Settings/privacy disclosure screen (open decision 7) should explain local storage, encrypted backup, sync, and remote AI separately, with provider/excerpt disclosure preserved.
+
 This document is the implementation contract for Lingora's interface. It defines the light and dark tokens, typography, spacing, icons, components and states, responsive layouts, keyboard behavior, and accessibility requirements. Design values here supersede the prototype where they differ; section 9 lists every deliberate change.
 
 ---

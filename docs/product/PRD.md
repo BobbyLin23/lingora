@@ -1,7 +1,10 @@
 # Lingora PRD v1.0
 
-**Status:** Approved v1.0 after drafting (Bobby). The body below preserves the original drafted text, including its "Draft for review" note; the release sequence, acceptance tests, and open visual direction it labels as proposals remain proposals unless separately approved.  
+**Status:** Approved v1.0 after drafting (Bobby). The body below preserves the original drafted text, including its "Draft for review" note; the release sequence, acceptance tests, and open visual direction it labels as proposals remain proposals unless separately approved.
+
 **Source:** [Lingora PRD v1.0](https://app.notion.com/p/4401bd17ad88813daf68caea3e835ee4) (Notion, retrieved 24 December 2026)
+
+**Architecture follow-up (24 December 2026):** The architecture review called for in this PRD is complete in [Technical architecture](../engineering/ARCHITECTURE.md) and the 12 accepted [ADRs](../adr/README.md). The “preferred stack is Nuxt, Go, Railway, Mastra and Better Auth” paragraph below preserves the earlier preference: Milestone 1 defers Go, adds Turborepo + pnpm, Reka UI + Tailwind v4, Neon PostgreSQL + Drizzle, automatic encrypted snapshots in private Cloudflare R2, and Cloudflare DNS, while keeping Dexie.js/IndexedDB as the local learning-data record and full cloud sync later. The approved PRD text below is preserved.
 
 Lingora helps Bobby think in English by turning material he already enjoys into opportunities to use English without prompting. I recommend testing that idea with a text-based web app before adding live voice.
 

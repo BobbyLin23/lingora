@@ -6,6 +6,8 @@
 
 > **Decision status.** Decisions D1–D13 are adopted as recorded in the header and referenced throughout the body. The “Open decisions” table in §12 preserves the original decision log with its conflict and recommendation columns; the adopted statements in the body and §10 are authoritative. The surrounding design specification remains design-only, for review.
 
+> **Architecture reconciliation (24 December 2026).** The architecture review referenced in D13 is complete in [Technical architecture](../engineering/ARCHITECTURE.md) and [ADRs 0001–0012](../adr/README.md). Local learning data stays in Dexie.js/IndexedDB and the deterministic engine keeps logical ownership. Milestone 1 now also uses Neon PostgreSQL via Drizzle for accounts/sessions, backup metadata and usage, and automatic encrypted versioned snapshots in private Cloudflare R2 plus manual JSON export/restore; full cloud sync remains later. Where this document says Milestone 1 has no server database, that exported backups are a later milestone, or that the physical service split is not settled until Milestone 1 (notably §1 scope, §2, §5, §9, and D13), those statements are superseded by the approved architecture. Adopted decisions D1–D13 remain adopted and the original wording below is preserved.
+
 > **Architecture rule.** The AI proposes language judgments and explanations. Deterministic code owns the clock, what counts as evidence, immutable history, coverage, and XP. The learner can inspect and correct both.
 
 ## 1. Purpose, outcome, and scope
