@@ -437,15 +437,15 @@ This is a targeted review, not a systematic search. None of these studies valida
 
 ### TC-05 · Explicit inability to recall
 
-- **Given:** Item due; learner writes "I can't remember this expression." or uses an explicit "I can't recall" action.
-- **When:** AI returns `no_recall` (or the engine records the dedicated action deterministically).
-- **Then:** Outcome `clear_miss`. Level resets to 0; next due completion + 1 day. Tutor gives brief teaching and invites repair; repair is separate and cannot change the first outcome.
+- **Given:** Item due; Review shows an explicit "I can't recall" action beside Hint and Skip. If the learner types "I can't remember this expression." instead, the judge may return `no_recall`.
+- **When:** Learner chooses the dedicated action (the engine records `clear_miss` deterministically without an AI call), or a validated judge returns `no_recall` for typed self-report.
+- **Then:** Outcome `clear_miss`. Level resets to 0; next due completion + 1 day. Tutor gives brief teaching and invites repair; repair is separate and cannot change the first outcome. The action is never mapped to Skip.
 - **Ledger:** +10 XP completion; clear miss 1; hint history preserved if any.
 
 ### TC-06 · Source re-exposure before first submission
 
 - **Given:** Review open, scenario shown, no hint yet.
-- **When:** Learner chooses to reveal the source or saved phrase before submitting. Prototype hard-locks Library/Reader during recall; if a reveal path is offered, the engine records a re-exposure event at that timestamp and makes the source visible. Learner then submits a sentence using "at scale".
+- **When:** Learner chooses the explicit "Reveal source (marks this attempt assisted)" gate on hidden Library/Reader or the saved phrase before submitting. The engine records a re-exposure event at that timestamp and makes the source visible. Learner then submits "Handwritten notes won't work at scale."
 - **AI judgment:** `appropriate_target`.
 - **Then:** Outcome `assisted`, not independent, because exposure occurred before first freeze. Level resets to 0; next due completion + 1 day; next independent eligibility is no earlier than re-exposure + 24h. If the app itself showed the hidden content, outcome is invalidated instead.
 - **Ledger:** +10 XP completion; assisted 1; re-exposure event and timestamp retained.
@@ -468,7 +468,7 @@ This is a targeted review, not a systematic search. None of these studies valida
 
 - **Given:** Due review; learner types a partial draft and taps "Skip for now."
 - **When:** Skip recorded.
-- **Then:** Item stays due; draft and hint state preserved; level and due date unchanged; no XP and no outcome. Next visit shows "Resume written review." The later presentation is a new offer; if learner then completes independently, there is one result for the opportunity but two offers in offer metrics.
+- **Then:** Item stays due; draft and hint state preserved; level and due date unchanged; no XP and no outcome. If another item is due, the next oldest due item is offered in the same session; with only one item, it is excluded from automatic offers until the next local day while Home still shows an explicit "Resume written review" action. The later presentation is a new offer; if learner then completes independently, there is one result for the opportunity but two offers in offer metrics.
 - **Ledger:** Skipped offer 1; no primary numerator or denominator entry; offer yield reflects the skip.
 
 ### TC-10 · Two consecutive inconclusive results
