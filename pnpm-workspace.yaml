@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm 12 requires explicit review before dependency lifecycle scripts run or
+# dependency-shipped agent skills are linked into the project.
+permissions:
+  esbuild:
+    build: true
+  vue-router:
+    skills: false

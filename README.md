@@ -2,7 +2,39 @@
 
 Lingora turns material Bobby already reads into English he can use without prompting. The first milestone is a personal, text-first PWA: read a source, save an expression with its sentence and intended sense, discuss it, then use it in writing for a new situation with the target hidden.
 
-This repository contains product, research, design, and engineering documentation plus the static design-system showcase page. No application implementation is included.
+This repository contains product, research, design, and engineering documentation, the static design-system showcase page, and the Milestone 1 application workspace under `apps/web`.
+
+## Application workspace
+
+The single deployable app lives in `apps/web` (Nuxt 4 + Vue 3 + TypeScript with Nitro). The repository uses pnpm workspaces and Turborepo. Feature work, cloud provisioning, and CI are tracked separately.
+
+### Prerequisites
+
+- Node `26.15.1` (`.nvmrc`; enforced by `engines` and `engine-strict=true`)
+- pnpm `12.30.1` (pinned by `packageManager`; install with `npm install -g pnpm@12.30.1` if needed)
+
+### Commands
+
+Run from the repository root:
+
+| Command | What it does |
+| --- | --- |
+| `pnpm install --frozen-lockfile` | Install the locked workspace dependencies |
+| `pnpm dev` | Start the Nuxt development server at `http://localhost:3000` |
+| `pnpm typecheck` | Run strict TypeScript checks across the workspace |
+| `pnpm build` | Build the production Nitro server into `apps/web/.output` |
+| `pnpm start` | Start the built server with `node apps/web/.output/server/index.mjs` (uses `PORT`, default `3000`) |
+
+### Smoke test
+
+With the development or production server running on port 3000:
+
+```bash
+curl -fsS http://localhost:3000/ >/dev/null
+curl -fsS http://localhost:3000/api/health
+```
+
+The home route returns the client-rendered Nuxt shell, and `/api/health` returns `{"status":"ok"}` from Nitro.
 
 ## Documentation
 

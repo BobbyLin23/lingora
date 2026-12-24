@@ -1,0 +1,33 @@
+# Dependencies
+node_modules
+
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Turborepo
+.turbo
+
+# Test and coverage outputs
+coverage
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Misc
+.DS_Store
+.idea
+.fleet
+*.tsbuildinfo
