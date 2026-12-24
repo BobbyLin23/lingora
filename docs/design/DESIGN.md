@@ -4,7 +4,7 @@
 **Published:** 24 December 2026  
 **Owner:** Bobby (Lingora)  
 **Canonical sources:** [Lingora PRD v1.0](https://app.notion.com/p/4401bd17ad88813daf68caea3e835ee4), [Competitive Analysis Report](https://app.notion.com/p/4401bd17ad8881049f28d3781553864b), [Learning Methodology Report](https://app.notion.com/p/4401bd17ad88819cbde8c190c7b15faf), and the latest [Lingora Amp redesign prototype](https://ampcode.com/artifacts/lingora-amp-redesign-b50a284c-3b5b-4905-98ca-81cd4aeb27e4?version=1)  
-**Interactive showcase:** `design-system/index.html` (not included in this repository; also published as an Amp pages artifact)  
+**Interactive showcase:** [Lingora Design System v1.0 interactive showcase](https://ampcode.com/artifacts/lingora-design-system-v1-0-interactive-showcase-46418d78-7fe6-4687-8939-33ca301d8c19?version=1) (Amp access required; local `design-system/index.html` is not included in this repository)  
 **Reference audit:** [ampcode.com](https://ampcode.com) and its accessible stylesheets (`app.c95911d4677b112f.css`, `app-shell-routes.33b95d4d3d85c5b6.css`, `app-shell-lib.edd736d1427f800a.css`), fetched 24 December 2026
 
 This document is the implementation contract for Lingora's interface. It defines the light and dark tokens, typography, spacing, icons, components and states, responsive layouts, keyboard behavior, and accessibility requirements. Design values here supersede the prototype where they differ; section 9 lists every deliberate change.

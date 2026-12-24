@@ -24,6 +24,7 @@ The status column distinguishes approved documents and adopted decisions from pr
 - [Lingora Amp redesign prototype](https://ampcode.com/artifacts/lingora-amp-redesign-b50a284c-3b5b-4905-98ca-81cd4aeb27e4?version=1) — current interactive prototype (Amp artifact `b50a284c-3b5b-4905-98ca-81cd4aeb27e4`).
 - [Lingora IA and flows](https://ampcode.com/artifacts/lingora-ia-and-flows-33e5ef9d-957e-45ac-9809-05f5dab27e08?version=1) — source artifact for the information architecture and flows document.
 - [Lingora research synthesis](https://ampcode.com/artifacts/lingora-research-synthesis-0f43d07b-fda2-4ba9-9c18-8e5beed7b928?version=1) — source artifact for the research synthesis document.
+- [Lingora Design System v1.0 interactive showcase](https://ampcode.com/artifacts/lingora-design-system-v1-0-interactive-showcase-46418d78-7fe6-4687-8939-33ca301d8c19?version=1) — interactive showcase for the design system (Amp access required; Amp artifact `46418d78-7fe6-4687-8939-33ca301d8c19`).
 
 ## Working with these docs
 
