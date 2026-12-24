@@ -4,7 +4,8 @@
 **Published:** 24 December 2026  
 **Owner:** Bobby (Lingora)  
 **Canonical sources:** [Lingora PRD v1.0](https://app.notion.com/p/4401bd17ad88813daf68caea3e835ee4), [Competitive Analysis Report](https://app.notion.com/p/4401bd17ad8881049f28d3781553864b), [Learning Methodology Report](https://app.notion.com/p/4401bd17ad88819cbde8c190c7b15faf), and the latest [Lingora Amp redesign prototype](https://ampcode.com/artifacts/lingora-amp-redesign-b50a284c-3b5b-4905-98ca-81cd4aeb27e4?version=1)  
-**Interactive showcase:** [Lingora Design System v1.0 interactive showcase](https://ampcode.com/artifacts/lingora-design-system-v1-0-interactive-showcase-46418d78-7fe6-4687-8939-33ca301d8c19?version=1) (Amp access required; local `design-system/index.html` is not included in this repository)  
+**Interactive showcase:** [Lingora Design System v1.0 · Interactive showcase](https://ampcode.com/artifacts/lingora-design-system-v1-0-interactive-showcase-46418d78-7fe6-4687-8939-33ca301d8c19?version=1) (source: [`design-system/index.html`](../../design-system/index.html))  
+**Notion record:** [Lingora Design System v1.0](https://app.notion.com/p/4401bd17ad888196bb9acf94f4c785dc) (child of Projects / Lingora)  
 **Reference audit:** [ampcode.com](https://ampcode.com) and its accessible stylesheets (`app.c95911d4677b112f.css`, `app-shell-routes.33b95d4d3d85c5b6.css`, `app-shell-lib.edd736d1427f800a.css`), fetched 24 December 2026
 
 This document is the implementation contract for Lingora's interface. It defines the light and dark tokens, typography, spacing, icons, components and states, responsive layouts, keyboard behavior, and accessibility requirements. Design values here supersede the prototype where they differ; section 9 lists every deliberate change.
@@ -395,11 +396,11 @@ Measured with WCAG 2.x relative luminance. Minimums: 4.5:1 for text under 18.66p
 | Primary text on primary bg / hover / active | 19.08 / 13.59 / 10.44 | 18.96 / 13.88 / 11.33 | 4.5:1 |
 | Disabled fg on disabled bg | 4.97 | 5.08 | 4.5:1 (readable disabled label) |
 | Tooltip / toast text on fill | 15.04 | 18.96 | 4.5:1 |
-| Success text on tinted surface | 6.68 | 5.32 | 4.5:1 |
-| Warning text on tinted surface | 6.56 | 5.23 | 4.5:1 |
-| Danger text on tinted surface | 5.81 | 4.91 | 4.5:1 |
-| Info text on tinted surface | 6.89 | 4.92 | 4.5:1 |
-| Body text on selection over surface | 11.65 | 14.83 | 4.5:1 |
+| Success text on tinted surface | 6.26 | 5.32 | 4.5:1 |
+| Warning text on tinted surface | 6.59 | 5.24 | 4.5:1 |
+| Danger text on tinted surface | 5.79 | 4.92 | 4.5:1 |
+| Info text on tinted surface | 6.91 | 4.88 | 4.5:1 |
+| Body text on selection over surface | 11.72 | 14.81 | 4.5:1 |
 | `--muted` / `--faint` on `--user-bubble` | 5.57 / 4.64 | 5.58 / 4.97 | 4.5:1 |
 
 **Rules**
@@ -454,7 +455,7 @@ Use the system sans stack for all UI and reading, with `FreeSans` as the Linux f
 | Icon button | 30×30px | 44×44px | Top bar, drawer, sheet, sidebar footer. |
 | Send button | 32×32px circle | 44×44px | Minimum 44px touch target; icon 17px. |
 | Rail item | 36×36px | 44×44px | Rail width stays 48px; touch icons center at 44px. |
-| Chip button | 28px | 44px | Hint, Use example. |
+| Chip button | 28px | 44px | Hint in the review composer; Use example in the Tutor composer. |
 | Menu item | min 34px | min 44px | Includes 6px vertical padding. |
 | Sidebar / list row | min 34px | min 44px | Sub-label allowed below title. |
 | Segmented button | 32px | 44px | Container padding 4px, gap 5px. |
@@ -573,7 +574,7 @@ Every component below lists its anatomy, tokens, states, keyboard behavior, and 
 #### Icon button, chip button, send button
 
 - **Icon button:** 30×30px desktop, 44×44px coarse; radius 7px; color `--muted`; hover `--hover` fill and `--text`; expanded state `--active` fill and `--text`. Icon 18px. Required `aria-label`; tooltip optional, suppressed while its menu is open.
-- **Chip button (composer):** height 28px desktop / 44px touch; padding 0 8px; radius 7px; 12px/500; `--muted`; hover `--hover` and `--text`; icon 15px. Used for Hint and Use example. Hint button has `title` and `aria-describedby` explaining that using a hint records an assisted attempt; once used it is replaced by the text "Hint used".
+- **Chip button (composer):** height 28px desktop / 44px touch; padding 0 8px; radius 7px; 12px/500; `--muted`; hover `--hover` and `--text`; icon 15px. Used for Hint in the review composer and Use example in the Tutor discussion composer. The review composer never offers Use example because it would leak the hidden target phrase. Hint button has `title` and `aria-describedby` explaining that using a hint records an assisted attempt; once used it is replaced by the text "Hint used".
 - **Send button:** 32×32px circle desktop / 44×44px coarse; `--primary-bg`/`--primary-fg`; hover `--primary-hover`; active translateY(1px); disabled `--disabled-bg`/`--disabled-fg`. Icon `arrow-up` 17px, stroke-width 2. `aria-label` changes from "Send reply" / "Get feedback" to "Retry" after a failure. Disabled until trimmed input is non-empty.
 
 #### Segmented control
@@ -910,9 +911,9 @@ The composer is the primary input for recall, Tutor replies, and discussions. It
 | --- | --- | --- |
 | Light `--faint` | `#6f7a70` (3.82–4.35:1) | `#5f6a61` (4.82–5.49:1) |
 | Light `--success` | `#2f8052` (4.10–4.54:1) | `#256b44` (5.32–6.25:1) |
-| Light `--warning` | `#936710` (4.13–4.69:1) | `#7d590c` (5.23–6.17:1) |
-| Light `--danger` | `#b83f39` (4.47:1 on tint) | `#b23b35` (4.91–5.72:1) |
-| Light `--link` / `--focus` | `#286bbd` (4.39:1 on info tint) | `#2365b6` (4.92–5.66:1) |
+| Light `--warning` | `#936710` (4.13–4.69:1) | `#7d590c` (5.24–6.17:1) |
+| Light `--danger` | `#b83f39` (4.47:1 on tint) | `#b23b35` (4.92–5.72:1) |
+| Light `--link` / `--focus` | `#286bbd` (4.39:1 on info tint) | `#2365b6` (4.88–5.66:1) |
 | Dark `--faint` | `#7e8a83` (3.97:1 on bubble) | `#8a968f` (4.64:1 on bubble, 5.43:1 on surface-2) |
 | Control border | `--border-strong` / alpha .15–.16 (1.4–2.1:1) | `--border-control` (3.28–3.76:1) |
 | Disabled send | 2.1:1 light, 3.3:1 dark | `--disabled-bg/fg` (5.08:1 light, 4.97:1 dark) |
@@ -946,4 +947,4 @@ The composer is the primary input for recall, Tutor replies, and discussions. It
 
 **Version history**
 
-- **1.0** (24 December 2026): first complete design system derived from PRD v1.0, Competitive Analysis, Learning Methodology, the Amp redesign prototype, and the live Amp Code CSS audit. Interactive showcase published alongside.
+- **1.0** (24 December 2026): first complete design system derived from PRD v1.0, Competitive Analysis, Learning Methodology, the Amp redesign prototype, and the live Amp Code CSS audit. Interactive showcase published alongside as an Amp pages artifact. Verified with live contrast checks (32/32 pass), axe-core (0 violations in dark, light, and open dialog), coarse-pointer 44px target checks, reduced-motion checks, and a sandboxed-iframe run without storage access.
