@@ -5,7 +5,7 @@
       "dependsOn": ["^build"],
       "env": ["NODE_ENV"],
       "inputs": ["$TURBO_DEFAULT$", "!**/.env*"],
-      "outputs": [".output/**", ".nuxt/**"]
+      "outputs": [".output/**", ".nuxt/**", "dist/**"]
     },
     "typecheck": {
       "dependsOn": ["^typecheck"],
