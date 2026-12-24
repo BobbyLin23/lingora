@@ -1,0 +1,25 @@
+# AGENTS.md
+
+This repository holds Lingora's product, research, design, and engineering documentation. The Markdown files under `docs/` are the source of truth; [README.md](README.md) is the index.
+
+## Source map
+
+- Product: [docs/product/PRD.md](docs/product/PRD.md) (approved v1.0; embedded release-sequence and acceptance proposals remain proposals).
+- Research: [docs/research/COMPETITIVE_ANALYSIS.md](docs/research/COMPETITIVE_ANALYSIS.md), [docs/research/LEARNING_METHODOLOGY.md](docs/research/LEARNING_METHODOLOGY.md), and [docs/research/RESEARCH_SYNTHESIS.md](docs/research/RESEARCH_SYNTHESIS.md). Treat recommendations and proposed scoring rules as proposals, not approved decisions.
+- Design: [docs/design/DESIGN.md](docs/design/DESIGN.md) (v1.0 approved for Milestone 1 implementation) and [docs/design/INFORMATION_ARCHITECTURE.md](docs/design/INFORMATION_ARCHITECTURE.md) (proposal for review).
+- Engineering: [docs/engineering/LEARNING_ENGINE.md](docs/engineering/LEARNING_ENGINE.md) (design specification for review; decisions D1–D13 adopted 24 December 2026) and [docs/engineering/ARCHITECTURE.md](docs/engineering/ARCHITECTURE.md) (proposed for review, design only).
+- Current prototype: [Lingora Amp redesign](https://ampcode.com/artifacts/lingora-amp-redesign-b50a284c-3b5b-4905-98ca-81cd4aeb27e4?version=1).
+
+## Editing rules
+
+- Preserve full document content, tables, and citations when editing or moving docs. Add a status note instead of deleting historical wording or superseded proposals.
+- Keep approved decisions, adopted decision IDs (D1–D13), open decisions, and proposals visibly separate. Do not describe a research finding or recommendation as approved.
+- Keep each document's original Notion or Amp source URL in its header. Use relative Markdown links for files in this repository and verify they resolve after any move.
+- Update [README.md](README.md) and this source map when adding, moving, or renaming a document.
+- This repository currently contains documentation only. Do not add application code or implementation files unless the user explicitly asks for implementation.
+- Do not commit credentials, API keys, tokens, private contact details, or other sensitive personal information. Use placeholders in examples.
+
+## Verification
+
+- Before pushing, check that every relative link resolves and that changed documents still match their sources' full content and citations.
+- Review changed files for secrets and personal data. Docs legitimately use words such as "secret" and "token" in architecture examples, so check for actual values rather than keywords.

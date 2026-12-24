@@ -1,0 +1,30 @@
+# Lingora
+
+Lingora turns material Bobby already reads into English he can use without prompting. The first milestone is a personal, text-first PWA: read a source, save an expression with its sentence and intended sense, discuss it, then use it in writing for a new situation with the target hidden.
+
+This repository contains product, research, design, and engineering documentation only. No implementation is included.
+
+## Documentation
+
+The status column distinguishes approved documents and adopted decisions from proposals and research findings. Documents that mix statuses call out the distinction in their own headers.
+
+| Document | Status | Contents |
+| --- | --- | --- |
+| [Product requirements (PRD v1.0)](docs/product/PRD.md) | Approved v1.0 after drafting; embedded release-sequence and acceptance-test proposals remain proposals | User problem, first release test, seven-area workspace, milestones, progress measures, local and remote controls |
+| [Competitive analysis](docs/research/COMPETITIVE_ANALYSIS.md) | Research report; recommendations and proposed scoring rules are proposals | Adjacent products, UX patterns, MVP loop, baseline measure, decision rule |
+| [Learning methodology](docs/research/LEARNING_METHODOLOGY.md) | Research report; proposed engine rules and intervals are proposals, not research-derived | Evidence review, proposed scheduling rules, measurement, pilot tests |
+| [Research synthesis](docs/research/RESEARCH_SYNTHESIS.md) | Research and design synthesis; prototype hypothesis, not approved | Return-visit test, three prototype screens, measurement |
+| [Design system v1.0](docs/design/DESIGN.md) | v1.0, approved for Milestone 1 implementation; §9 open decisions remain open | Tokens, typography, components and states, responsive layout, accessibility |
+| [Information architecture and flows](docs/design/INFORMATION_ARCHITECTURE.md) | Design proposal for review | Seven areas, review flow, workspace direction, next test |
+| [Learning engine and AI tutor specification](docs/engineering/LEARNING_ENGINE.md) | Design specification for review; decisions D1–D13 adopted 24 December 2026 | Ownership, learner profile, knowledge, memory, practice, assessment, privacy, pilot defaults, test cases |
+| [Technical architecture](docs/engineering/ARCHITECTURE.md) | Proposed for review — design only | Stack evaluation, system diagram, data model, AI contracts, auth, privacy, deployment, costs, proposed ADRs |
+
+## Current prototype and source artifacts
+
+- [Lingora Amp redesign prototype](https://ampcode.com/artifacts/lingora-amp-redesign-b50a284c-3b5b-4905-98ca-81cd4aeb27e4?version=1) — current interactive prototype (Amp artifact `b50a284c-3b5b-4905-98ca-81cd4aeb27e4`).
+- [Lingora IA and flows](https://ampcode.com/artifacts/lingora-ia-and-flows-33e5ef9d-957e-45ac-9809-05f5dab27e08?version=1) — source artifact for the information architecture and flows document.
+- [Lingora research synthesis](https://ampcode.com/artifacts/lingora-research-synthesis-0f43d07b-fda2-4ba9-9c18-8e5beed7b928?version=1) — source artifact for the research synthesis document.
+
+## Working with these docs
+
+Each document keeps its original source link and citations. See [AGENTS.md](AGENTS.md) for the repository's documentation rules and verification checks. Do not commit credentials, API keys, or sensitive personal information.
