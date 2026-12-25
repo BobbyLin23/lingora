@@ -1,6 +1,6 @@
 # Deployment runbook
 
-**Status:** Deployment pipeline implemented for CNS-1159 and provisioned on 25 December 2026 after Bobby confirmed the ADR-0012 baseline. Railway hosts the `web` service, Neon runs the `lingora` project, and Cloudflare DNS serves `https://lingora.bobbylin.top`; the app is live there on `main` commit `b5b0bd9`. Remaining setup: add the `RAILWAY_TOKEN` GitHub secret, apply the Railway workspace usage limit and native-autodeploy toggle, and merge the deployment-pipeline changes to `main` so the gated Deploy workflow takes over.
+**Status:** Deployment pipeline implemented for CNS-1159, provisioned on 25 December 2026 after Bobby confirmed the ADR-0012 baseline, and active from `main`. Railway hosts the `web` service, Neon runs the `lingora` project with the Drizzle schema applied, and Cloudflare DNS serves `https://lingora.bobbylin.top`. The gated Deploy workflow has deployed a verified `main` commit, confirmed `https://lingora.bobbylin.top/api/version` matches the deployed SHA, and kept the stable URL healthy. Remaining operational item: apply the Railway workspace usage limit ($5 soft / $10 hard) and turn off the native autodeploy toggle (the watch pattern currently causes native deploys to be skipped).
 
 **Source:** Repository deployment runbook created 24 December 2026 for [CNS-1159](https://linear.app/bobbylin/issue/CNS-1159/deploy-the-app-to-a-stable-url-after-checks-pass-on-main), updated after baseline approval on 25 December 2026.
 
@@ -28,7 +28,7 @@ Bobby confirmed these ADR-0012 baseline choices on 25 December 2026:
 - **Railway variables:** `DATABASE_URL` (Neon connection string, values not committed), `BETTER_AUTH_URL=https://lingora.bobbylin.top`, and `NODE_ENV=production`. Add the remaining server-side variables as features arrive using placeholders/sealed values as appropriate.
 - **Neon:** project `lingora` with its default branch and `neondb` database. Drizzle migrations run from the bundled single-runner pre-deploy command; the schema is applied on the first pipeline deploy.
 - **Cloudflare:** CNAME `lingora.bobbylin.top` → `irionv5y.up.railway.app` (DNS-only) and TXT `_railway-verify.lingora.bobbylin.top` → `railway-verify=<ownership-token>` (DNS-only). Railway reports the domain verified and the certificate valid.
-- **Current live deployment:** Railway deployment from `main` `b5b0bd9c660f05dfffceafa4393ad9ae175ee424` serving `https://lingora.bobbylin.top`. `/api/health` returns `{"status":"ok"}` and `/` returns the Lingora shell. `/api/version` becomes available once this change is deployed.
+- **Current live deployment:** the gated Deploy workflow deploys successful `main` commits to `https://lingora.bobbylin.top` and verifies `/`, `/api/health`, and `/api/version`. The first workflow deployment ran the pre-deploy migration (all seven Drizzle tables are present in Neon), returned `{"status":"ok"}` from `/api/health`, and matched the running commit from `/api/version`.
 
 ## Deployment pipeline
 
@@ -51,7 +51,7 @@ If another commit becomes `main` before an older verified commit starts deployin
 
 ### Required GitHub configuration
 
-Only one repository secret is required:
+The repository secret is configured:
 
 | Kind | Name | Value |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ Before enabling tutor streaming, test SSE through `https://lingora.bobbylin.top`
 ## Failure recovery and rollback
 
 - **Failed CI check:** the Deploy workflow does not run; the stable URL keeps serving the previous deployment.
-- **Failed build, pre-deploy migration, or Railway health check:** Railway keeps the previous healthy deployment serving the stable URL; the new deployment is marked failed and the workflow fails with its deployment ID. This was observed during initial provisioning when the first pre-deploy command failed and the stable URL stayed unavailable only until the next successful deployment; subsequent failed deployments left the previous successful deployment serving. Migrations run once before traffic; keep schema changes backward-compatible (expand/contract) so a failed deploy does not leave an unrecoverable change. The migration runner redacts `DATABASE_URL` from error messages.
+- **Failed build, pre-deploy migration, or Railway health check:** Railway keeps the previous healthy deployment serving the stable URL; the new deployment is marked failed and the workflow fails with its deployment ID. A failed pre-deploy deployment during provisioning left the prior successful deployment serving, confirmed by environment status and live health checks. Migrations run once before traffic; keep schema changes backward-compatible (expand/contract) so a failed deploy does not leave an unrecoverable change. The migration runner redacts `DATABASE_URL` from error messages.
 - **Failed post-deploy verification:** if `/api/health`, `/`, or `/api/version` fails verification after a successful Railway deployment, `scripts/deploy.ts` automatically calls `deploymentRollback` for the previous successful Railway deployment, verifies the previous commit through `/api/version`, and then exits non-zero. If no previous successful deployment exists or rollback itself fails, the job fails with the deployment ID and error.
 
 ### Manual rollback to a previous deployment
@@ -140,11 +140,12 @@ Before enabling tutor streaming, test SSE through `https://lingora.bobbylin.top`
 - [x] Add the Cloudflare DNS records for `lingora.bobbylin.top` (DNS-only) and confirm Railway ownership/certificate verification.
 - [x] Provision Neon project `lingora` and set `DATABASE_URL` and `BETTER_AUTH_URL` in Railway.
 - [x] Verify the initial deployment serves `https://lingora.bobbylin.top`, `/api/health`, and `/`.
-- [ ] Turn off the Railway native autodeploy toggle in service settings (currently guarded by watch pattern `railway-autodeploy-disabled/**`).
+- [ ] Turn off the Railway native autodeploy toggle in service settings (the watch pattern `railway-autodeploy-disabled/**` currently causes native deployments to be skipped; observed during the first workflow deploy).
 - [ ] Apply the Railway workspace usage limit ($5 soft / $10 hard).
-- [ ] Create the Railway production project token and add the GitHub secret `RAILWAY_TOKEN`.
-- [ ] Merge the deployment-pipeline changes to `main` and confirm the Deploy workflow triggers the exact SHA, runs the pre-deploy migration, verifies `/api/health` and `/api/version`, and records the deployment.
-- [ ] Exercise the deployed rollback path and confirm the previous successful deployment serves the stable URL.
+- [x] Create the Railway production project token and add the GitHub secret `RAILWAY_TOKEN`.
+- [x] Merge the deployment-pipeline changes to `main` and confirm the Deploy workflow triggers the exact SHA, runs the pre-deploy migration, verifies `/api/health` and `/api/version`, and records the deployment.
+- [x] Confirm a failed pre-deploy deployment left the previous successful deployment serving the stable URL.
+- [ ] Exercise the deployed rollback path.
 
 ## Local testing
 
