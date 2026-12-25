@@ -24,7 +24,8 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:check": "drizzle-kit check"
+    "db:check": "drizzle-kit check",
+    "db:migrate:deploy": "node dist/migrate-cli.js"
   },
   "dependencies": {
     "drizzle-orm": "0.45.4",

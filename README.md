@@ -8,6 +8,8 @@ This repository contains product, research, design, and engineering documentatio
 
 The single deployable app lives in `apps/web` (Nuxt 4 + Vue 3 + TypeScript with Nitro). The repository uses pnpm workspaces and Turborepo. Feature work, cloud provisioning, and CI are tracked separately.
 
+Deployment runs from `main` only after CI passes on that exact commit, and the runbook for stable-URL verification, secrets, migrations, and rollback is [docs/engineering/DEPLOYMENT.md](docs/engineering/DEPLOYMENT.md). The app is deployed at `https://lingora.bobbylin.top`; the confirmed hosting baseline and remaining enablement steps are tracked in the runbook.
+
 ### Prerequisites
 
 - Node `26.15.1` (`.nvmrc`; enforced by `engines` and `engine-strict=true`)
@@ -24,10 +26,12 @@ Run from the repository root:
 | `pnpm format:check` | Check formatting with Prettier (`pnpm format` rewrites files) |
 | `pnpm lint` | Lint the workspace with ESLint |
 | `pnpm typecheck` | Run strict TypeScript checks across the workspace |
-| `pnpm test` | Run Vitest unit tests |
+| `pnpm test` | Run the deployment script tests and Vitest unit tests |
+| `pnpm test:scripts` | Run the deployment script tests only |
 | `pnpm build` | Build the production Nitro server into `apps/web/.output` |
+| `pnpm check:client-bundle` | Scan the built client bundle for server-only environment values |
 | `pnpm test:e2e` | Run Playwright browser tests against the built server |
-| `pnpm check` | Run format, lint, typecheck, unit test, build, and Playwright checks in order |
+| `pnpm check` | Run format, lint, typecheck, unit test, build, client-bundle secret scan, and Playwright checks in order |
 | `pnpm start` | Start the built server with `node apps/web/.output/server/index.mjs` (uses `PORT`, default `3000`) |
 
 GitHub Actions runs the same format, lint, typecheck, Vitest, build, and Playwright smoke checks on pull requests and pushes to `main` without deploy secrets.
@@ -57,6 +61,7 @@ The status column distinguishes approved documents and adopted decisions from pr
 | [Information architecture and flows](docs/design/INFORMATION_ARCHITECTURE.md) | Design proposal for review | Seven areas, review flow, workspace direction, next test |
 | [Learning engine and AI tutor specification](docs/engineering/LEARNING_ENGINE.md) | Design specification for review; decisions D1–D13 adopted 24 December 2026; architecture-reconciled 24 December 2026 | Ownership, learner profile, knowledge, memory, practice, assessment, privacy, pilot defaults, test cases |
 | [Technical architecture](docs/engineering/ARCHITECTURE.md) | Milestone 1 architecture approved 24 December 2026 — design only; recommended engineering defaults marked; open items listed | Approved M1 stack, system diagram, data/backup architecture, AI contracts, auth, privacy, deployment, costs, open decisions |
+| [Deployment runbook](docs/engineering/DEPLOYMENT.md) | CNS-1159 deployment runbook; hosting baseline confirmed and provisioned 25 December 2026; workflow enablement steps listed | Gated main deployment pipeline, stable URL `https://lingora.bobbylin.top`, access, secrets, verification, migrations, rollback, alerts |
 | [Architecture decision records](docs/adr/README.md) | 12 accepted ADRs, 24 December 2026; earlier numbering retired | Modular monolith, Turborepo/pnpm, Nuxt/Nitro, Reka UI/Tailwind, Mastra, OpenAI-compatible providers, Better Auth/OAuth, Neon/Drizzle, local-first storage, cloud backup, Cloudflare R2, Railway deployment |
 | [Technical architecture proposal archive](docs/engineering/ARCHITECTURE-2026-12-24-proposal.md) | Historical — superseded 24 December 2026; preserved for reference only | Original proposal, tables, citations, old ADR-001–ADR-012 wording |
 

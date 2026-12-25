@@ -46,7 +46,38 @@ jobs:
         run: pnpm test
 
       - name: Build
+        env:
+          DATABASE_URL: postgres://placeholder:placeholder@db.invalid/lingora
+          BETTER_AUTH_SECRET: placeholder-better-auth-secret
+          GITHUB_CLIENT_ID: placeholder-github-client-id
+          GITHUB_CLIENT_SECRET: placeholder-github-client-secret
+          GOOGLE_CLIENT_ID: placeholder-google-client-id
+          GOOGLE_CLIENT_SECRET: placeholder-google-client-secret
+          ALLOWED_EMAILS: placeholder@example.invalid
+          AI_BASE_URL: https://ai.example.invalid/v1
+          AI_MODEL: placeholder-model
+          AI_API_KEY: placeholder-ai-api-key
+          R2_ACCESS_KEY_ID: placeholder-r2-access-key-id
+          R2_SECRET_ACCESS_KEY: placeholder-r2-secret-access-key
+          BACKUP_ENCRYPTION_KEY: placeholder-backup-encryption-key
         run: pnpm build
+
+      - name: Check client bundle for server secrets
+        env:
+          DATABASE_URL: postgres://placeholder:placeholder@db.invalid/lingora
+          BETTER_AUTH_SECRET: placeholder-better-auth-secret
+          GITHUB_CLIENT_ID: placeholder-github-client-id
+          GITHUB_CLIENT_SECRET: placeholder-github-client-secret
+          GOOGLE_CLIENT_ID: placeholder-google-client-id
+          GOOGLE_CLIENT_SECRET: placeholder-google-client-secret
+          ALLOWED_EMAILS: placeholder@example.invalid
+          AI_BASE_URL: https://ai.example.invalid/v1
+          AI_MODEL: placeholder-model
+          AI_API_KEY: placeholder-ai-api-key
+          R2_ACCESS_KEY_ID: placeholder-r2-access-key-id
+          R2_SECRET_ACCESS_KEY: placeholder-r2-secret-access-key
+          BACKUP_ENCRYPTION_KEY: placeholder-backup-encryption-key
+        run: pnpm check:client-bundle
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium

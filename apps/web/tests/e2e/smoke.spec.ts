@@ -14,5 +14,9 @@ test('serves the home page and health check', async ({ page, request }) => {
   const health = await request.get('/api/health')
   expect(health.ok()).toBe(true)
   expect(await health.json()).toEqual({ status: 'ok' })
+
+  const version = await request.get('/api/version')
+  expect(version.ok()).toBe(true)
+  expect(Object.keys((await version.json()) as Record<string, unknown>)).toEqual(['commit'])
   expect(pageErrors).toEqual([])
 })

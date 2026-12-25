@@ -1,0 +1,124 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      deployment_id:
+        description: Railway deployment ID to restore
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Confirm verified commit is still main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      vars.RAILWAY_DEPLOY_ENABLED != 'false'
+    outputs:
+      should_deploy: ${{ steps.current.outputs.should_deploy }}
+    steps:
+      - name: Checkout verified commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Confirm verified commit is still main
+        id: current
+        env:
+          VERIFIED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          current_main="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          if [ "$current_main" != "$VERIFIED_COMMIT" ]; then
+            echo "Skipping ${VERIFIED_COMMIT}: main now points to ${current_main}" >> "$GITHUB_STEP_SUMMARY"
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy verified main commit
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: needs.preflight.outputs.should_deploy == 'true'
+    environment:
+      name: production
+      url: ${{ vars.DEPLOY_URL || 'https://lingora.bobbylin.top' }}
+    steps:
+      - name: Checkout verified commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Deploy and verify stable URL
+        id: deploy
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SERVICE_ID: ${{ vars.RAILWAY_SERVICE_ID || '021d1f13-f9ea-4434-8cba-cbb2a684b3e7' }}
+          DEPLOY_URL: ${{ vars.DEPLOY_URL || 'https://lingora.bobbylin.top' }}
+          DEPLOY_COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+          DEPLOY_RECORD_PATH: deployment-record.json
+        run: node scripts/deploy.ts deploy
+
+      - name: Upload deployment record
+        if: hashFiles('deployment-record.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deployment-record-${{ github.event.workflow_run.head_sha }}
+          path: deployment-record.json
+          retention-days: 90
+
+  rollback:
+    name: Roll back production deployment
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.deployment_id != '' &&
+      vars.RAILWAY_DEPLOY_ENABLED != 'false'
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Roll back and verify stable URL
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SERVICE_ID: ${{ vars.RAILWAY_SERVICE_ID || '021d1f13-f9ea-4434-8cba-cbb2a684b3e7' }}
+          DEPLOY_URL: ${{ vars.DEPLOY_URL || 'https://lingora.bobbylin.top' }}
+          INPUT_DEPLOYMENT_ID: ${{ inputs.deployment_id }}
+          DEPLOY_RECORD_PATH: deployment-record.json
+        run: node scripts/deploy.ts rollback "$INPUT_DEPLOYMENT_ID"
+
+      - name: Upload deployment record
+        if: hashFiles('deployment-record.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rollback-record-${{ inputs.deployment_id }}
+          path: deployment-record.json
+          retention-days: 90
