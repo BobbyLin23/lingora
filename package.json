@@ -14,9 +14,9 @@
     "deploy": "node scripts/deploy.ts deploy",
     "deploy:rollback": "node scripts/deploy.ts rollback",
     "dev": "turbo run dev",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint": "eslint scripts && turbo run lint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint scripts && turbo run lint",
     "start": "turbo run start",
     "test": "pnpm test:scripts && turbo run test",
     "test:scripts": "vitest run --config vitest.config.ts scripts",
@@ -24,18 +24,12 @@
     "typecheck": "turbo run typecheck && tsc --project tsconfig.tools.json"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
-    "eslint": "10.17.0",
-    "eslint-config-prettier": "10.2.0",
-    "eslint-plugin-vue": "10.14.0",
-    "globals": "17.15.1",
-    "prettier": "3.10.3",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "turbo": "2.11.17",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0",
-    "vitest": "5.1.2",
-    "vue-eslint-parser": "10.5.1"
+    "vitest": "5.1.2"
   }
 }

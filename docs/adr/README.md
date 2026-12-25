@@ -2,7 +2,7 @@
 
 This directory holds Lingora's accepted architecture decision records. The approved Milestone 1 architecture is in [docs/engineering/ARCHITECTURE.md](../engineering/ARCHITECTURE.md). The earlier proposed architecture and ADR-001–ADR-012 wording are preserved in [ARCHITECTURE-2026-12-24-proposal.md](../engineering/ARCHITECTURE-2026-12-24-proposal.md).
 
-**Status legend:** all records below are **Accepted** on 24 December 2026 for Milestone 1. Engineering defaults (such as `@lingora/*`, strict TypeScript, ESM, Lucide Vue, VueUse, Pinia, Zod, date-fns, unified/remark/rehype, Nuxt i18n, Vitest, Vue Test Utils, Playwright, ESLint, Prettier, Lefthook, GitHub Actions, Renovate, and Conventional Commits) are recommendations in `ARCHITECTURE.md`, not ADRs.
+**Status legend:** all records below are **Accepted** on 24 December 2026 for Milestone 1. Engineering defaults (such as `@lingora/*`, strict TypeScript, ESM, Lucide Vue, VueUse, Pinia, Zod, date-fns, unified/remark/rehype, Nuxt i18n, Vitest, Vue Test Utils, Playwright, Oxlint, Oxfmt, Lefthook, GitHub Actions, Renovate, and Conventional Commits) are recommendations in `ARCHITECTURE.md`, not ADRs.
 
 ## Accepted ADRs
 
