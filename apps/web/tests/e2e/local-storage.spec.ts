@@ -474,7 +474,9 @@ test('migrates an older versioned Dexie schema into the current store definition
               source.kind = source.kind ?? 'article'
               source.contentHash = source.contentHash ?? 'legacy-hash'
               const legacyPosition = source.readingPosition as
-                { paragraph?: number; offset?: number } | null | undefined
+                | { paragraph?: number; offset?: number }
+                | null
+                | undefined
               if (legacyPosition && typeof legacyPosition.paragraph === 'number') {
                 source.readingPosition = {
                   blockIndex: legacyPosition.paragraph,

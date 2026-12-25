@@ -7,7 +7,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "lint": "eslint .",
+    "lint": "oxlint .",
     "test": "vitest run --config ../../vitest.config.ts",
     "typecheck": "tsc --noEmit"
   }
