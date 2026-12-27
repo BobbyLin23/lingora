@@ -130,13 +130,18 @@ function visibleFocusable(container: HTMLElement) {
 function closeDrawerForDesktop() {
   if (!drawerOpen.value) return
   const focused = document.activeElement
-  const focusWasInDrawer = focused instanceof HTMLElement && sidebarRef.value?.contains(focused)
+  const shouldRestoreFocus =
+    focused === document.body ||
+    focused === document.documentElement ||
+    (focused instanceof HTMLElement && Boolean(sidebarRef.value?.contains(focused)))
   drawerOpen.value = false
   drawerTrigger = null
-  if (!focusWasInDrawer) return
+  if (!shouldRestoreFocus) return
   nextTick(() => {
     if (
       focused instanceof HTMLElement &&
+      focused !== document.body &&
+      focused !== document.documentElement &&
       !focused.hasAttribute('data-drawer-close') &&
       focused.getClientRects().length > 0 &&
       sidebarRef.value?.contains(focused)
