@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 type Destination = 'home' | 'library' | 'review' | 'insights'
 
@@ -42,7 +42,13 @@ const pageTitle = computed(() =>
     : `${destinationMeta[destination.value].label} · Lingora`,
 )
 
-useHead({ title: pageTitle })
+function syncTitle() {
+  document.title = pageTitle.value
+}
+
+onMounted(syncTitle)
+
+watch(pageTitle, syncTitle)
 
 function scrollTutorIntoView() {
   nextTick(() => {

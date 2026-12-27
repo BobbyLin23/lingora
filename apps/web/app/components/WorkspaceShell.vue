@@ -1077,6 +1077,11 @@ onBeforeUnmount(() => {
     height: var(--control-h-touch);
   }
 
+  .shell-avatar--sidebar {
+    width: 30px;
+    height: 30px;
+  }
+
   .shell-sidebar__close {
     width: var(--icon-btn-touch);
     height: var(--icon-btn-touch);

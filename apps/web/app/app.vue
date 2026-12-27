@@ -35,8 +35,10 @@ onMounted(() => {
     nextTick(() => {
       const heading = document.querySelector<HTMLElement>('#main h1, main h1')
       if (!heading) return
+      const title = heading.textContent?.replace(/\s+/g, ' ').trim() || to.path
+      document.title = `${title} · Lingora`
       heading.focus()
-      announce(heading.textContent?.replace(/\s+/g, ' ').trim() || to.path)
+      announce(title)
     })
   })
 })

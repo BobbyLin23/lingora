@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('workspace shell', () => {
+  test('resolves system light theme on the workspace route', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' })
+    await page.goto('/workspace')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f9fdf6')
+    await expect(page.getByRole('button', { name: 'Switch to dark theme' })).toBeVisible()
+  })
+
   test('desktop shows four destinations, split reader, and stacked controls work', async ({
     page,
   }) => {
