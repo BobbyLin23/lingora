@@ -39,7 +39,13 @@ const destinations = [
 
 const { isDark, toggleLabel, toggleTheme } = useTheme()
 
+const focusableSelector =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 const drawerOpen = ref(false)
+const isDesktop = ref(
+  typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
+)
 const sidebarRef = ref<HTMLElement | null>(null)
 let drawerTrigger: HTMLElement | null = null
 let desktopQuery: MediaQueryList | null = null
@@ -114,17 +120,39 @@ function closeDrawer() {
   nextTick(() => trigger?.focus())
 }
 
+function visibleFocusable(container: HTMLElement) {
+  return Array.from(container.querySelectorAll<HTMLElement>(focusableSelector)).find((element) => {
+    if (isDesktop.value && element.hasAttribute('data-drawer-close')) return false
+    return element.getClientRects().length > 0
+  })
+}
+
 function closeDrawerForDesktop() {
   if (!drawerOpen.value) return
+  const focused = document.activeElement
+  const focusWasInDrawer = focused instanceof HTMLElement && sidebarRef.value?.contains(focused)
   drawerOpen.value = false
   drawerTrigger = null
+  if (!focusWasInDrawer) return
+  nextTick(() => {
+    if (
+      focused instanceof HTMLElement &&
+      !focused.hasAttribute('data-drawer-close') &&
+      focused.getClientRects().length > 0 &&
+      sidebarRef.value?.contains(focused)
+    ) {
+      return
+    }
+    if (sidebarRef.value) visibleFocusable(sidebarRef.value)?.focus()
+  })
 }
 
 function isInFloatingOverlay() {
   const element = document.activeElement
-  return Boolean(
-    element?.closest('[role="menu"], [role="dialog"], [role="listbox"], [role="tooltip"]'),
-  )
+  if (!element) return false
+  if (element.closest('[role="menu"], [role="listbox"], [role="tooltip"]')) return true
+  const dialog = element.closest('[role="dialog"]')
+  return Boolean(dialog && !sidebarRef.value?.contains(dialog))
 }
 
 function onDrawerKeydown(event: KeyboardEvent) {
@@ -139,11 +167,9 @@ function onDrawerKeydown(event: KeyboardEvent) {
 
   const sidebar = sidebarRef.value
   if (!sidebar) return
-  const focusable = Array.from(
-    sidebar.querySelectorAll<HTMLElement>(
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-    ),
-  ).filter((element) => element.getClientRects().length > 0)
+  const focusable = Array.from(sidebar.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+    (element) => element.getClientRects().length > 0,
+  )
 
   const first = focusable.at(0)
   const last = focusable.at(-1)
@@ -166,6 +192,7 @@ function onDrawerKeydown(event: KeyboardEvent) {
 }
 
 function onDesktopChange(event: MediaQueryList | MediaQueryListEvent) {
+  isDesktop.value = event.matches
   if (event.matches) closeDrawerForDesktop()
 }
 
@@ -177,6 +204,7 @@ watch(drawerOpen, (isOpen) => {
 
 onMounted(() => {
   desktopQuery = window.matchMedia('(min-width: 1024px)')
+  isDesktop.value = desktopQuery.matches
   desktopQuery.addEventListener('change', onDesktopChange)
 })
 
@@ -190,7 +218,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="workspace-shell" :class="{ 'is-drawer-open': drawerOpen }">
-    <a class="shell-skip-link" href="#main">Skip to main content</a>
+    <a class="shell-skip-link" href="#main" :inert="drawerOpen || undefined">
+      Skip to main content
+    </a>
 
     <aside class="shell-rail" aria-label="Destinations" :inert="drawerOpen || undefined">
       <NuxtLink class="shell-rail__brand" to="/" aria-label="Lingora start page">
@@ -236,7 +266,15 @@ onBeforeUnmount(() => {
       </UiMenu>
     </aside>
 
-    <aside id="sidebar" ref="sidebarRef" class="shell-sidebar" aria-label="Workspace sidebar">
+    <aside
+      id="sidebar"
+      ref="sidebarRef"
+      class="shell-sidebar"
+      :role="drawerOpen ? 'dialog' : undefined"
+      :aria-modal="drawerOpen ? 'true' : undefined"
+      :inert="!isDesktop && !drawerOpen ? true : undefined"
+      aria-label="Workspace sidebar"
+    >
       <div class="shell-sidebar__head">
         <span class="shell-sidebar__brand">
           <UiBrandMark :size="18" />
@@ -871,11 +909,6 @@ onBeforeUnmount(() => {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  outline: none;
-}
-
-.shell-screen:focus-visible {
-  outline: none;
 }
 
 .shell-bottom {

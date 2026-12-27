@@ -12,9 +12,13 @@ test.describe('workspace shell', () => {
     await page.goto('/')
     await page.getByRole('link', { name: 'Open workspace shell' }).click()
     await expect(page).toHaveURL(/\/workspace$/)
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'When manual checks break down' }),
-    ).toBeVisible()
+    const articleHeading = page.getByRole('heading', {
+      level: 1,
+      name: 'When manual checks break down',
+    })
+    await expect(articleHeading).toBeVisible()
+    await expect(articleHeading).toBeFocused()
+    await expect(page.getByRole('status')).toHaveText('When manual checks break down')
 
     const rail = page.locator('.shell-rail')
     const sidebar = page.locator('#sidebar')
@@ -63,6 +67,7 @@ test.describe('workspace shell', () => {
     await page.getByRole('button', { name: 'Save phrase for review' }).click()
     await expect(tutor.getByText('Saved with the sentence')).toBeVisible()
     await expect(page.getByText('Phrase saved')).toBeVisible()
+    await expect(tutor.getByRole('button', { name: 'Back to Home' })).toBeFocused()
 
     await page.getByRole('button', { name: 'Switch to light theme' }).click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
@@ -90,6 +95,9 @@ test.describe('workspace shell', () => {
     await expect(skipLink).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page.locator('#main')).toBeFocused()
+    expect(
+      await page.locator('#main').evaluate((element) => getComputedStyle(element).outlineStyle),
+    ).not.toBe('none')
 
     await page.goto('/workspace')
     const expectedStops: Array<{
@@ -159,7 +167,13 @@ test.describe('workspace shell', () => {
     await toggle.click()
     const drawer = page.locator('#sidebar')
     await expect(drawer).toBeVisible()
+    await expect(drawer).toHaveAttribute('role', 'dialog')
+    await expect(drawer).toHaveAttribute('aria-modal', 'true')
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.getByRole('link', { name: 'Skip to main content' })).toHaveJSProperty(
+      'inert',
+      true,
+    )
     const close = drawer.getByRole('button', { name: 'Close sidebar' })
     await expect(close).toBeFocused()
     expect(
@@ -185,12 +199,19 @@ test.describe('workspace shell', () => {
     await expect(drawer).toBeHidden()
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await expect(toggle).toBeFocused()
+    await expect(drawer).not.toHaveAttribute('role', 'dialog')
+    await expect(drawer).toHaveJSProperty('inert', true)
+    await expect(page.getByRole('link', { name: 'Skip to main content' })).toHaveJSProperty(
+      'inert',
+      false,
+    )
 
     await toggle.click()
     await expect(drawer).toBeVisible()
     await page.locator('.shell-backdrop').click({ position: { x: 310, y: 300 } })
     await expect(drawer).toBeHidden()
     await expect(toggle).toBeFocused()
+    await expect(drawer).toHaveJSProperty('inert', true)
     expect(pageErrors).toEqual([])
   })
 
@@ -264,9 +285,15 @@ test.describe('workspace shell', () => {
     await expect(drawer).toBeHidden()
     await expect(toggle).toBeFocused()
 
+    await toggle.click()
+    await expect(drawer).toBeVisible()
+    const close = drawer.getByRole('button', { name: 'Close sidebar' })
+    await expect(close).toBeFocused()
     await page.setViewportSize({ width: 1024, height: 900 })
     await expect(page.locator('#sidebar')).toBeVisible()
     await expect(page.locator('.shell-topbar__toggle')).toBeHidden()
+    await expect(drawer.getByRole('button', { name: /Written review/ })).toBeFocused()
+    await expect(drawer).toHaveJSProperty('inert', false)
     const sidebarBox = await page.locator('#sidebar').boundingBox()
     expect(Math.round(sidebarBox?.width ?? 0)).toBe(256)
     const articleBox = await page.locator('.reader-article').boundingBox()

@@ -7,6 +7,7 @@ const destination = ref<Destination>('library')
 const phraseSelected = ref(false)
 const phraseSaved = ref(false)
 const tutorRef = ref<HTMLElement | null>(null)
+const savedActionsRef = ref<HTMLElement | null>(null)
 
 const destinationMeta: Record<Destination, { label: string; icon: string; body?: string }> = {
   home: {
@@ -71,6 +72,9 @@ function savePhrase() {
   if (!phraseSelected.value || phraseSaved.value) return
   phraseSaved.value = true
   announce('Saved with the sentence. First writing review in 24 hours.')
+  nextTick(() => {
+    savedActionsRef.value?.querySelector<HTMLElement>('button, a')?.focus()
+  })
 }
 
 function backToHome() {
@@ -193,7 +197,7 @@ watch(destination, () => {
               </p>
             </div>
 
-            <div v-else class="tutor-saved">
+            <div v-else ref="savedActionsRef" class="tutor-saved">
               <div class="tutor-saved__strip">
                 <UiIcon name="bookmark-check" />
                 <div>
@@ -273,11 +277,6 @@ watch(destination, () => {
   line-height: 1.16;
   letter-spacing: -0.035em;
   text-wrap: balance;
-  outline: none;
-}
-
-.reader-article__title:focus-visible {
-  outline: none;
 }
 
 .reader-article p {
@@ -535,11 +534,6 @@ watch(destination, () => {
   font-weight: var(--fw-display);
   line-height: 1.16;
   letter-spacing: -0.03em;
-  outline: none;
-}
-
-.workspace-placeholder h1:focus-visible {
-  outline: none;
 }
 
 @media (max-width: 759px) {

@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted } from 'vue'
 
 const { initTheme, toggleTheme } = useTheme()
+const router = useRouter()
+let removeAfterEach: (() => void) | undefined
 
 function isTypingTarget(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) return false
@@ -28,10 +30,20 @@ function onKeydown(event: KeyboardEvent) {
 onMounted(() => {
   initTheme()
   window.addEventListener('keydown', onKeydown)
+  removeAfterEach = router.afterEach((to, from) => {
+    if (!from.matched.length || to.path === from.path) return
+    nextTick(() => {
+      const heading = document.querySelector<HTMLElement>('#main h1, main h1')
+      if (!heading) return
+      heading.focus()
+      announce(heading.textContent?.replace(/\s+/g, ' ').trim() || to.path)
+    })
+  })
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
+  removeAfterEach?.()
 })
 </script>
 
