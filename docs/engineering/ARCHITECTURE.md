@@ -64,7 +64,7 @@ The following are recommended starting defaults for implementation planning. The
 - Package scope `@lingora/*`; strict TypeScript; ESM.
 - Lucide Vue icons; VueUse composables; Pinia state; Zod validation; date-fns; unified/remark/rehype content pipeline.
 - Nuxt i18n (`@nuxtjs/i18n`).
-- Vitest, Vue Test Utils, Playwright; ESLint, Prettier, Lefthook; GitHub Actions, Renovate, Conventional Commits.
+- Vitest, Vue Test Utils, Playwright; Oxlint, Oxfmt, Lefthook; GitHub Actions, Renovate, Conventional Commits.
 
 ## Product constraints the architecture must preserve
 
@@ -628,7 +628,7 @@ Product scope from the approved PRD and Learning Engine:
 
 **Explicitly not in M1:** full cloud sync/conflict merge, live voice/audio, media imports, browser extension, Anki/Obsidian/Notion integrations, public leaderboards/multi-user workspaces, MCP/integrations, local models, BYOK vault/pass-through, standalone Mastra server/Mastra memory storage, Go service, Redis, background worker.
 
-**Engineering defaults (recommended, not approved):** `@lingora/*` package scope, strict TypeScript, ESM, Lucide Vue, VueUse, Pinia, Zod, date-fns, unified/remark/rehype, Nuxt i18n, Vitest, Vue Test Utils, Playwright, ESLint, Prettier, Lefthook, GitHub Actions, Renovate, Conventional Commits. Confirm before implementation.
+**Engineering defaults (recommended, not approved):** `@lingora/*` package scope, strict TypeScript, ESM, Lucide Vue, VueUse, Pinia, Zod, date-fns, unified/remark/rehype, Nuxt i18n, Vitest, Vue Test Utils, Playwright, Oxlint, Oxfmt, Lefthook, GitHub Actions, Renovate, Conventional Commits. Confirm before implementation.
 
 ### M2 — Listening and speaking
 
@@ -802,7 +802,7 @@ All are **Proposed** and should move to accepted ADR files under `docs/adr/` onl
 | 9 | Inconclusive retry interval: 1 day (research) or 2 days (prototype)? | Open — confirm before coding `policy.v1`; keep it a config value either way | Affects due wording, tests, and pilot interpretation; sources currently differ |
 | 10 | Full sync timing, protocol, and privacy mode | Deferred (later) — proposed event-log/LWW design is not approved M1 work; decide server-readable vs client-side encrypted sync then | Full sync is later than backup and needs its own design/approval |
 | 11 | Worker extraction, Go trigger, and voice prototype shape/minute budget | Deferred (later) — no worker/Go in M1; revisit only on measured media/voice/concurrency need | Keeps M1 runtime simple and avoids idle services/cost risk |
-| 12 | Engineering defaults | Recommended, not approved — confirm `@lingora/*`, strict TS, ESM, Lucide Vue, VueUse, Pinia, Zod, date-fns, unified/remark/rehype, Nuxt i18n, Vitest, Vue Test Utils, Playwright, ESLint, Prettier, Lefthook, GitHub Actions, Renovate, Conventional Commits | Implementation tooling choices remain recommendations until confirmed |
+| 12 | Engineering defaults | Recommended, not approved — confirm `@lingora/*`, strict TS, ESM, Lucide Vue, VueUse, Pinia, Zod, date-fns, unified/remark/rehype, Nuxt i18n, Vitest, Vue Test Utils, Playwright, Oxlint, Oxfmt, Lefthook, GitHub Actions, Renovate, Conventional Commits | Implementation tooling choices remain recommendations until confirmed |
 
 ## Earlier open decisions (historical — from the superseded proposal)
 

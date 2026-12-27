@@ -5,7 +5,7 @@
   "scripts": {
     "build": "nuxt build && node scripts/build-migrate.mjs",
     "dev": "nuxt dev",
-    "lint": "eslint .",
+    "lint": "oxlint .",
     "postinstall": "nuxt prepare",
     "preview": "nuxt preview",
     "start": "node .output/server/index.mjs",

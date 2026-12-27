@@ -33,10 +33,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Check formatting
+      - name: Check formatting (Oxfmt)
         run: pnpm format:check
 
-      - name: Lint
+      - name: Lint (Oxlint)
         run: pnpm lint
 
       - name: Typecheck

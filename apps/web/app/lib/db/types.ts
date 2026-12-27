@@ -157,10 +157,18 @@ export interface AttemptRecord {
 }
 
 export type JudgmentRawOutcome =
-  'appropriate_target' | 'inappropriate_target' | 'valid_alternative' | 'unclear' | 'no_recall'
+  | 'appropriate_target'
+  | 'inappropriate_target'
+  | 'valid_alternative'
+  | 'unclear'
+  | 'no_recall'
 
 export type RecallOutcome =
-  'independent' | 'assisted' | 'clear_miss' | 'valid_alternative' | 'inconclusive'
+  | 'independent'
+  | 'assisted'
+  | 'clear_miss'
+  | 'valid_alternative'
+  | 'inconclusive'
 
 export interface JudgmentRecord {
   id: Uuid

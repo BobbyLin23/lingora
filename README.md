@@ -23,8 +23,8 @@ Run from the repository root:
 | --- | --- |
 | `pnpm install --frozen-lockfile` | Install the locked workspace dependencies |
 | `pnpm dev` | Start the Nuxt development server at `http://localhost:3000` |
-| `pnpm format:check` | Check formatting with Prettier (`pnpm format` rewrites files) |
-| `pnpm lint` | Lint the workspace with ESLint |
+| `pnpm format:check` | Check formatting with Oxfmt (`pnpm format` rewrites files) |
+| `pnpm lint` | Lint the workspace with Oxlint |
 | `pnpm typecheck` | Run strict TypeScript checks across the workspace |
 | `pnpm test` | Run the deployment script tests and Vitest unit tests |
 | `pnpm test:scripts` | Run the deployment script tests only |
@@ -34,7 +34,7 @@ Run from the repository root:
 | `pnpm check` | Run format, lint, typecheck, unit test, build, client-bundle secret scan, and Playwright checks in order |
 | `pnpm start` | Start the built server with `node apps/web/.output/server/index.mjs` (uses `PORT`, default `3000`) |
 
-GitHub Actions runs the same format, lint, typecheck, Vitest, build, and Playwright smoke checks on pull requests and pushes to `main` without deploy secrets.
+GitHub Actions runs the same Oxfmt format, Oxlint lint, typecheck, Vitest, build, and Playwright smoke checks on pull requests and pushes to `main` without deploy secrets.
 
 ### Smoke test
 
