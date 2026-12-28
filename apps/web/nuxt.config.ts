@@ -16,7 +16,7 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      htmlAttrs: { lang: 'en', 'data-theme': 'dark' },
+      htmlAttrs: { lang: 'en' },
       title: 'Lingora',
       meta: [
         {

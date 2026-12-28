@@ -8,7 +8,10 @@
       <p class="home__lede">
         Turn what you already read into English you can use without prompting.
       </p>
-      <UiButton to="/design-system" variant="outline">Open design system</UiButton>
+      <div class="home__actions">
+        <UiButton to="/workspace" variant="primary">Open workspace shell</UiButton>
+        <UiButton to="/design-system" variant="outline">Open design system</UiButton>
+      </div>
     </main>
   </div>
 </template>
@@ -49,5 +52,11 @@
   color: var(--text-soft);
   font-size: var(--text-reading);
   line-height: 1.55;
+}
+
+.home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 </style>

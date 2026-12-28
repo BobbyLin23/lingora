@@ -52,7 +52,9 @@ const open = defineModel<boolean>('open', { default: false })
 <template>
   <DropdownMenuRoot v-model:open="open">
     <DropdownMenuTrigger as-child>
-      <UiIconButton :label="label" :icon="icon" :disabled="disabled" />
+      <slot name="trigger">
+        <UiIconButton :label="label" :icon="icon" :disabled="disabled" />
+      </slot>
     </DropdownMenuTrigger>
     <DropdownMenuPortal>
       <DropdownMenuContent
