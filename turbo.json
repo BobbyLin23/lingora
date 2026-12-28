@@ -8,7 +8,7 @@
       "outputs": [".output/**", ".nuxt/**", "dist/**"]
     },
     "typecheck": {
-      "dependsOn": ["^typecheck"],
+      "dependsOn": ["^typecheck", "^build"],
       "inputs": ["$TURBO_DEFAULT$", "!**/.env*"],
       "outputs": []
     },
@@ -23,6 +23,7 @@
       "outputs": []
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true,
       "passThroughEnv": ["HOST", "NITRO_HOST", "NITRO_PORT", "PORT"]
