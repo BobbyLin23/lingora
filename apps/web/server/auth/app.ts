@@ -20,6 +20,13 @@ export interface CreateAppAuthInput {
 
 export function createAppAuth({ db, config }: CreateAppAuthInput) {
   const secureCookies = config.baseURL.startsWith('https://')
+  // Only trust forwarded client IPs when the operator lists the proxy
+  // addresses; otherwise one shared per-path bucket prevents a caller-supplied
+  // X-Forwarded-For value from bypassing rate limits.
+  const ipAddress =
+    config.trustedProxies.length > 0
+      ? { ipAddressHeaders: ['x-forwarded-for'], trustedProxies: config.trustedProxies }
+      : { ipAddressHeaders: [] }
 
   const auth = betterAuth({
     appName: 'Lingora',
@@ -72,6 +79,7 @@ export function createAppAuth({ db, config }: CreateAppAuthInput) {
     advanced: {
       cookiePrefix: AUTH_COOKIE_PREFIX,
       useSecureCookies: secureCookies,
+      ipAddress,
       defaultCookieAttributes: {
         httpOnly: true,
         sameSite: 'lax',

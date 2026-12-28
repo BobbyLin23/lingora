@@ -22,6 +22,7 @@ export interface AuthConfig {
   googleClientId: string
   googleClientSecret: string
   allowedEmails: ReadonlySet<string>
+  trustedProxies: string[]
 }
 
 type AuthEnvironment = Record<string, string | undefined>
@@ -74,6 +75,14 @@ export function isAllowedEmail(email: unknown, allowedEmails: ReadonlySet<string
   return normalized.length > 0 && allowedEmails.has(normalized)
 }
 
+function parseTrustedProxies(raw: string | undefined): string[] {
+  if (!raw) return []
+  return raw
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+}
+
 export function createAuthConfig(env: AuthEnvironment = process.env): AuthConfig {
   const baseURL = parseBaseURL(requireEnv(env, 'BETTER_AUTH_URL'))
   const secret = requireEnv(env, 'BETTER_AUTH_SECRET')
@@ -94,5 +103,6 @@ export function createAuthConfig(env: AuthEnvironment = process.env): AuthConfig
     googleClientId: requireEnv(env, 'GOOGLE_CLIENT_ID'),
     googleClientSecret: requireEnv(env, 'GOOGLE_CLIENT_SECRET'),
     allowedEmails: parseAllowedEmails(env.ALLOWED_EMAILS),
+    trustedProxies: parseTrustedProxies(env.AUTH_TRUSTED_PROXIES),
   }
 }

@@ -17,5 +17,24 @@ export default defineEventHandler(async (event) => {
     throw error
   }
 
-  return auth.handler(toWebRequest(event))
+  let response: Response
+  try {
+    response = await auth.handler(toWebRequest(event))
+  } catch {
+    throw createError({
+      statusCode: 503,
+      statusMessage: 'Service Unavailable',
+      message: 'Authentication is unavailable.',
+    })
+  }
+
+  if (response.status >= 500) {
+    throw createError({
+      statusCode: 503,
+      statusMessage: 'Service Unavailable',
+      message: 'Authentication is unavailable.',
+    })
+  }
+
+  return response
 })

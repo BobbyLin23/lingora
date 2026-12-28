@@ -34,6 +34,14 @@ describe('auth configuration', () => {
     expect(isAllowedEmail(undefined, parseAllowedEmails('owner@example.com'))).toBe(false)
   })
 
+  it('parses optional trusted proxy entries without trusting them by default', () => {
+    expect(createAuthConfig(VALID_ENV).trustedProxies).toEqual([])
+    expect(
+      createAuthConfig({ ...VALID_ENV, AUTH_TRUSTED_PROXIES: ' 10.0.0.0/8 , 192.168.1.1 ' })
+        .trustedProxies,
+    ).toEqual(['10.0.0.0/8', '192.168.1.1'])
+  })
+
   it('rejects invalid URLs, weak secrets and malformed allowlist entries', () => {
     expect(() => createAuthConfig({ ...VALID_ENV, BETTER_AUTH_URL: 'not-a-url' })).toThrow(
       AuthConfigurationError,

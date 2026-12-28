@@ -1,5 +1,6 @@
 import { createApp, defineEventHandler, toWebHandler } from 'h3'
 import { afterEach, describe, expect, it } from 'vitest'
+import type { AppAuth } from '../../server/auth/app'
 import { authorizeOwner } from '../../server/auth/owner'
 import { AuthConfigurationError, parseAllowedEmails } from '../../server/auth/config'
 import { createRequireOwner } from '../../server/utils/require-owner'
@@ -8,6 +9,7 @@ import {
   completeSocialCallback,
   cookieHeader,
   createAuthFixture,
+  createAuthOnDatabase,
   getSessionWithCookie,
   installOAuthProviderFetchMock,
   readSetCookies,
@@ -43,6 +45,7 @@ async function signInWithProvider(
   profiles: MockOAuthProfiles,
   ip = '203.0.113.10',
 ) {
+  await created.client.query('delete from rate_limit')
   mockProviders(profiles)
   const start = await beginSocialSignIn(created.auth, provider, { ip })
   expect(start.response.status).toBe(200)
@@ -253,6 +256,36 @@ describe('Better Auth OAuth gate', () => {
       allowedEmails: parseAllowedEmails('someone-else@example.com'),
     })
     expect(forbidden).toMatchObject({ ok: false, status: 403, code: 'forbidden' })
+
+    await created.client.query('delete from rate_limit')
+    const restricted = createAuthOnDatabase(created.db, {
+      ALLOWED_EMAILS: 'someone-else@example.com',
+    })
+    mockProviders({ github: { email: 'owner@example.com', emailVerified: true } })
+    const restrictedStart = await beginSocialSignIn(restricted.auth, 'github', {
+      ip: '203.0.113.25',
+    })
+    expect(restrictedStart.state).toBeTruthy()
+    const restrictedCallback = await completeSocialCallback(
+      restricted.auth,
+      'github',
+      restrictedStart.state as string,
+      restrictedStart.cookieHeader,
+      '203.0.113.25',
+    )
+    expect(restrictedCallback.status).toBe(302)
+    expect(
+      new URL(restrictedCallback.headers.get('location') ?? '').searchParams.get('error'),
+    ).toBe('owner_not_allowed')
+    expect(
+      readSetCookies(restrictedCallback).find(
+        (cookie) => cookie.name === '__Secure-lingora.session_token',
+      ),
+    ).toBeUndefined()
+    const sessionCount = await created.client.query<{ count: number }>(
+      'select count(*)::int as count from session',
+    )
+    expect(sessionCount.rows[0]?.count).toBe(1)
   })
 
   it('rejects expired sessions and removes them from access', async () => {
@@ -285,6 +318,54 @@ describe('Better Auth OAuth gate', () => {
       'select count(*)::int as count from session',
     )
     expect(remaining.rows[0]?.count).toBe(0)
+  })
+
+  it('rejects past session expiry independently of the auth library filter', async () => {
+    const now = Date.parse('2026-12-28T00:00:00.000Z')
+    const allowedEmails = parseAllowedEmails('owner@example.com')
+    const sessionPayload = (expiresAt: Date) => ({
+      user: {
+        id: 'owner-1',
+        email: 'owner@example.com',
+        emailVerified: true,
+        name: 'Lingora Owner',
+        image: null,
+        createdAt: new Date(now),
+        updatedAt: new Date(now),
+      },
+      session: {
+        id: 'session-1',
+        userId: 'owner-1',
+        token: 'session-token',
+        expiresAt,
+        createdAt: new Date(now),
+        updatedAt: new Date(now),
+        ipAddress: null,
+        userAgent: null,
+      },
+    })
+    const authWithExpiry = (expiresAt: Date) =>
+      ({
+        api: {
+          getSession: async () => sessionPayload(expiresAt),
+        },
+      }) as unknown as AppAuth
+
+    const expired = await authorizeOwner({
+      auth: authWithExpiry(new Date(now - 1_000)),
+      headers: new Headers(),
+      allowedEmails,
+      now: () => now,
+    })
+    expect(expired).toMatchObject({ ok: false, status: 401, code: 'unauthenticated' })
+
+    const active = await authorizeOwner({
+      auth: authWithExpiry(new Date(now + 60_000)),
+      headers: new Headers(),
+      allowedEmails,
+      now: () => now,
+    })
+    expect(active).toMatchObject({ ok: true, session: { user: { email: 'owner@example.com' } } })
   })
 
   it('rate limits sign-in requests through the database', async () => {

@@ -1,40 +1,52 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { createApp, toWebHandler } from 'h3'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { AuthConfigurationError } from '../../server/auth/config'
+
+const runtimeMock = vi.hoisted(() => ({ getRuntimeAuth: vi.fn() }))
+
+vi.mock('../../server/auth/runtime', () => ({
+  getRuntimeAuth: runtimeMock.getRuntimeAuth,
+}))
 
 const { default: handler } = await import('../../server/api/auth/[...all]')
-const { resetRuntimeAuthForTests } = await import('../../server/auth/runtime')
-const authHandler = handler as (event: unknown) => Promise<unknown>
-
-const AUTH_ENV_KEYS = [
-  'DATABASE_URL',
-  'BETTER_AUTH_URL',
-  'BETTER_AUTH_SECRET',
-  'GITHUB_CLIENT_ID',
-  'GITHUB_CLIENT_SECRET',
-  'GOOGLE_CLIENT_ID',
-  'GOOGLE_CLIENT_SECRET',
-  'ALLOWED_EMAILS',
-]
-
-const originalEnv = new Map(AUTH_ENV_KEYS.map((key) => [key, process.env[key]]))
+const webHandler = toWebHandler(createApp().use(handler))
 
 afterEach(() => {
-  for (const key of AUTH_ENV_KEYS) {
-    const value = originalEnv.get(key)
-    if (value === undefined) delete process.env[key]
-    else process.env[key] = value
-  }
-  resetRuntimeAuthForTests()
+  runtimeMock.getRuntimeAuth.mockReset()
 })
 
 describe('auth route', () => {
   it('fails closed with 503 when server auth configuration is missing', async () => {
-    for (const key of AUTH_ENV_KEYS) delete process.env[key]
-    resetRuntimeAuthForTests()
-
-    await expect(authHandler(undefined)).rejects.toMatchObject({
-      statusCode: 503,
-      statusMessage: 'Service Unavailable',
-      message: 'Authentication is not configured.',
+    runtimeMock.getRuntimeAuth.mockImplementation(() => {
+      throw new AuthConfigurationError('missing configuration')
     })
+
+    const response = await webHandler(new Request('http://localhost/api/auth/get-session'))
+    expect(response.status).toBe(503)
+    expect(await response.json()).toMatchObject({ statusCode: 503 })
+  })
+
+  it('maps database errors and 500 responses to 503 without leaking details', async () => {
+    runtimeMock.getRuntimeAuth.mockReturnValue({
+      auth: {
+        handler: async () => {
+          throw new Error('connect ECONNREFUSED neon.internal')
+        },
+      },
+      config: { allowedEmails: new Set() },
+    })
+    const thrown = await webHandler(new Request('http://localhost/api/auth/get-session'))
+    expect(thrown.status).toBe(503)
+    expect(await thrown.text()).not.toContain('neon.internal')
+
+    runtimeMock.getRuntimeAuth.mockReturnValue({
+      auth: {
+        handler: async () => new Response('database leaked detail', { status: 500 }),
+      },
+      config: { allowedEmails: new Set() },
+    })
+    const errored = await webHandler(new Request('http://localhost/api/auth/get-session'))
+    expect(errored.status).toBe(503)
+    expect(await errored.text()).not.toContain('database leaked detail')
   })
 })

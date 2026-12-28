@@ -16,23 +16,34 @@ const DEFAULT_AUTH_ENV: Record<string, string> = {
   ALLOWED_EMAILS: 'Owner@Example.com, second@example.com',
 }
 
+type TestDatabase = Awaited<ReturnType<typeof createMigratedTestDatabase>>
+
 export interface AuthFixture {
   auth: AppAuth
   config: AuthConfig
-  client: Awaited<ReturnType<typeof createMigratedTestDatabase>>['client']
+  client: TestDatabase['client']
+  db: TestDatabase['db']
   close: () => Promise<void>
+}
+
+export function createAuthOnDatabase(
+  db: TestDatabase['db'],
+  envOverrides: Record<string, string | undefined> = {},
+) {
+  const config = createAuthConfig({ ...DEFAULT_AUTH_ENV, ...envOverrides })
+  return createAppAuth({ db, config })
 }
 
 export async function createAuthFixture(
   envOverrides: Record<string, string | undefined> = {},
 ): Promise<AuthFixture> {
   const { client, db } = await createMigratedTestDatabase()
-  const config = createAuthConfig({ ...DEFAULT_AUTH_ENV, ...envOverrides })
-  const { auth } = createAppAuth({ db, config })
+  const { auth, config } = createAuthOnDatabase(db, envOverrides)
   return {
     auth,
     config,
     client,
+    db,
     close: () => client.close(),
   }
 }
